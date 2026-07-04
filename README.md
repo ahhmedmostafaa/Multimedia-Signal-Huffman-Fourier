@@ -31,8 +31,3 @@ A GUI tool for exploring signals in the frequency domain:
 pip install numpy scipy matplotlib
 jupyter notebook
 ```
-
-## Roadmap
-- [ ] Add a compression ratio benchmark for Huffman coding (original size vs encoded size)
-- [ ] Let the Fourier analyzer accept real audio/image input instead of only a synthetic sine wave
-- [ ] Merge both tools into a single "multimedia toolkit" with a simple CLI or unified GUI
