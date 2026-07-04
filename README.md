@@ -1,13 +1,25 @@
 # Multimedia Signal Processing: Huffman Coding & Fourier Analysis
 
-Two multimedia processing implementations: a data compression algorithm (Huffman Coding) and a signal analysis tool (Fourier Transform).
+Two independent multimedia/signal processing implementations: a lossless data compression algorithm (Huffman Coding) and an interactive frequency-domain signal analyzer (Fourier Transform).
 
-## Overview
-- **Huffman Coding**: implements lossless data compression based on symbol frequency
-- **Fourier Transform Analyzer**: analyzes signals in the frequency domain
+## 1. Huffman Coding — Lossless Compression
+A from-scratch implementation of Huffman's classic compression algorithm:
+- Builds a frequency table of input symbols using `Counter`
+- Constructs a binary Huffman tree via a min-heap (lower-frequency symbols merged first)
+- Generates variable-length binary codes (shorter codes for more frequent symbols)
+- Encodes input data into a compressed bitstring and decodes it back losslessly
+
+## 2. Interactive Fourier Transform Analyzer
+A GUI tool for exploring signals in the frequency domain:
+- User inputs a sample rate, amplitude, and frequency for a synthetic sine wave
+- Computes the **Fast Fourier Transform (FFT)** of the generated signal via SciPy
+- Plots the resulting frequency spectrum interactively
 
 ## Tech Stack
 - Python
+- NumPy, SciPy (`scipy.fft`)
+- Matplotlib
+- Tkinter (GUI for the Fourier analyzer)
 - Jupyter Notebook
 
 ## Files
@@ -16,14 +28,11 @@ Two multimedia processing implementations: a data compression algorithm (Huffman
 
 ## How to Run
 ```bash
-pip install numpy matplotlib
+pip install numpy scipy matplotlib
 jupyter notebook
 ```
 
-## Roadmap / Ideas for improvement
-- [ ] Add compression ratio benchmarks for Huffman coding
-- [ ] Add example audio/image signals for the Fourier analyzer
-- [ ] Merge into a single "multimedia toolkit" with a simple CLI
-
----
-*This is a university project, further refined for demonstration purposes.*
+## Roadmap
+- [ ] Add a compression ratio benchmark for Huffman coding (original size vs encoded size)
+- [ ] Let the Fourier analyzer accept real audio/image input instead of only a synthetic sine wave
+- [ ] Merge both tools into a single "multimedia toolkit" with a simple CLI or unified GUI
